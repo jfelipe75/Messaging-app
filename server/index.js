@@ -55,6 +55,11 @@ app.get('*', (req, res, next) => {
 
 app.use(logErrors);
 
+app.get('/db-test', async (req, res) => {
+  const result = await knex.raw('SELECT current_database()');
+  res.json(result.rows[0]);
+});
+
 ///////////////////////////////
 // Start Listening
 ///////////////////////////////
